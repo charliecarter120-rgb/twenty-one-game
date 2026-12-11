@@ -10,6 +10,8 @@ From this directory, run:
 python3 -m http.server 4173
 ```
 
-Open `http://127.0.0.1:4173` on the same computer. The loopback address `127.0.0.1` always refers to the device that opens it, so it will not open on a separate tablet or phone. Use the public deployment link for access from another device.
+Open `http://127.0.0.1:4173` on the same computer. The loopback address `127.0.0.1` always refers to the device that opens it, so it will not open on a separate tablet or phone.
+
+To publish the game, open the repository's **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/(root)`, then save. Once Pages finishes building, open `https://charliecarter120-rgb.github.io/twenty-one-game/`.
 
 Game profiles, submissions, and leaderboard data use that browser's local storage. The admin passcode (`808911`) is client-side and is for local demonstration only; it is not suitable for protecting a public site.
