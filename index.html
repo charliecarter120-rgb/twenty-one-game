@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twenty-One</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2250%22 fill=%22%230d6b4f%22/><text x=%2250%22 y=%2267%22 text-anchor=%22middle%22 font-size=%2254%22 fill=%22white%22>21</text></svg>">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <main class="app">
+    <header class="topbar">
+      <button class="brand" id="brand" aria-label="Back to menu">
+        <span class="brand-mark">21</span>
+        <span class="brand-name">TWENTY-ONE</span>
+      </button>
+      <div class="top-actions">
+        <div class="stat-pill"><span>Balance</span><strong id="balance">$2,500</strong></div>
+        <button class="icon-button" id="soundButton" aria-label="Toggle sound">
+          <svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4.5 3a5.5 5.5 0 0 1 0 8m2.8-10.8a9 9 0 0 1 0 13.6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section id="menuScreen" class="screen menu-screen active">
+      <div class="menu-copy">
+        <p class="eyebrow">THE HOUSE NEVER BLINKS</p>
+        <h1>Beat the<br><em>dealer.</em></h1>
+        <p class="lede">Draw close to twenty-one. Go over and the table takes everything.</p>
+        <button class="primary" id="playButton"><span>Play a hand</span><b>↗</b></button>
+      </div>
+      <aside class="menu-panel">
+        <div class="panel-heading">
+          <span>Last session</span>
+          <span id="winRate">—</span>
+        </div>
+        <div class="session-grid">
+          <div><strong id="handsPlayed">0</strong><span>Hands</span></div>
+          <div><strong id="wins">0</strong><span>Wins</span></div>
+          <div><strong id="bestStreak">0</strong><span>Streak</span></div>
+        </div>
+        <button class="text-button" id="rulesButton">How to play <span>↗</span></button>
+      </aside>
+      <nav class="menu-links" aria-label="Game modes and pages">
+        <button data-mode="story"><b>01</b><span>Story mode</span><i>→</i></button>
+        <button data-mode="ai"><b>02</b><span>AI Mode</span><i>→</i></button>
+        <button data-mode="multiplayer"><b>03</b><span>Multiplayer</span><i>→</i></button>
+        <button data-page="leaderboardScreen"><b>04</b><span>Leaderboard</span><i>↗</i></button>
+        <button data-page="mentionsScreen"><b>05</b><span>Honourable mentions</span><i>↗</i></button>
+        <button data-page="adminScreen"><b>06</b><span>Admin panel</span><i>⌘</i></button>
+        <button data-page="cosmeticsScreen"><b>07</b><span>Cosmetics</span><i>↗</i></button>
+      </nav>
+    </section>
+
+    <section id="difficultyScreen" class="screen centered-screen">
+      <button class="back-button" data-back="menu">← Back</button>
+      <div class="difficulty-card">
+        <p class="eyebrow" id="difficultyEyebrow">AI MODE</p>
+        <h2 id="difficultyTitle">Choose your level</h2>
+        <div class="difficulty-list">
+          <button data-difficulty="easy"><span><b>Easy</b><small>Forgiving dealer</small></span><em>01</em></button>
+          <button data-difficulty="normal" class="selected"><span><b>Normal</b><small>Classic rules</small></span><em>02</em></button>
+          <button data-difficulty="hard"><span><b>Hard</b><small>Dealer plays more aggressively</small></span><em>03</em></button>
+          <button data-difficulty="nightmare"><span><b>Nightmare</b><small>No room for error</small></span><em>04</em></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="leaderboardScreen" class="screen content-screen">
+      <button class="back-button" data-back="menu">← Back to menu</button>
+      <div class="content-wrap">
+        <p class="eyebrow">THE TABLE REMEMBERS</p>
+        <h2>Leaderboard</h2>
+        <p class="subcopy">Best balances saved on this browser.</p>
+        <div class="leaderboard-card">
+          <div class="leader-row leader-head"><span>RANK / PLAYER</span><span>WINS</span><span>TROPHIES</span><span>BALANCE</span></div>
+          <div id="leaderboardRows"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mentionsScreen" class="screen content-screen">
+      <button class="back-button" data-back="menu">← Back to menu</button>
+      <div class="content-wrap">
+        <p class="eyebrow">COMMUNITY WALL</p>
+        <h2>Honourable mentions</h2>
+        <p class="subcopy">Share a moment from the table. Submissions appear here after approval.</p>
+        <div class="mention-grid" id="approvedMentions"></div>
+        <form id="mentionForm" class="mention-form">
+          <h3>Send in your moment</h3>
+          <label>Title<input id="mentionTitle" maxlength="60" required placeholder="Give your moment a name"></label>
+          <label>Image<input id="mentionImage" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+          <button class="form-button" type="submit">Submit for approval <span>↗</span></button>
+          <p class="form-note" id="mentionFeedback">Image files only, up to 2 MB. Your submission stays pending until an admin reviews it.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="cosmeticsScreen" class="screen content-screen">
+      <button class="back-button" data-back="menu">← Back to menu</button>
+      <div class="content-wrap">
+        <p class="eyebrow">MAKE IT YOUR TABLE</p>
+        <h2>Cosmetics</h2>
+        <p class="subcopy">Choose a card back. Styles are free and saved on this browser.</p>
+        <div class="cosmetic-grid">
+          <button class="cosmetic-option" data-skin="green"><span class="card-swatch green-swatch">21</span><b>Felt &amp; ivory</b><small>Classic green</small></button>
+          <button class="cosmetic-option" data-skin="midnight"><span class="card-swatch midnight-swatch">✦</span><b>Midnight</b><small>Night table</small></button>
+          <button class="cosmetic-option" data-skin="botanical"><span class="card-swatch botanical-swatch">♧</span><b>Botanical</b><small>Garden deck</small></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="adminScreen" class="screen content-screen">
+      <button class="back-button" data-back="menu">← Back to menu</button>
+      <div class="content-wrap">
+        <p class="eyebrow">RESTRICTED ACCESS</p>
+        <h2>Admin panel</h2>
+        <form id="adminLogin" class="admin-login">
+          <label>Six-digit admin password<input id="adminPassword" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="••••••"></label>
+          <button class="form-button" type="submit">Unlock control room <span>↗</span></button>
+          <p class="form-note" id="adminFeedback">Admin access for this browser session.</p>
+        </form>
+        <div id="controlRoom" class="control-room" hidden>
+          <div class="control-heading"><div><p class="eyebrow">PLAYER MANAGEMENT</p><h3>Control room</h3></div><button id="adminLogout" class="small-button">Lock panel</button></div>
+          <div class="admin-tabs">
+            <button class="active" data-admin-tab="overview">Overview</button>
+            <button data-admin-tab="players">Players</button>
+            <button data-admin-tab="reports">Reports</button>
+            <button data-admin-tab="settings">Settings</button>
+          </div>
+          <div class="admin-pane active" id="adminOverview">
+            <div class="admin-stats"><div><strong id="adminBalance">$0</strong><span>Player balance</span></div><div><strong id="adminXp">0</strong><span>Player XP</span></div><div><strong id="adminTrophies">0</strong><span>Trophies</span></div></div>
+            <p class="form-note">Changes are saved to this browser's local game profile.</p>
+          </div>
+          <div class="admin-pane" id="adminPlayers">
+            <div class="player-edit">
+              <label>Player name<input id="profileName" maxlength="24"></label>
+              <label>Money<input id="editMoney" type="number" min="0"></label>
+              <label>XP<input id="editXp" type="number" min="0"></label>
+              <label>Trophies<input id="editTrophies" type="number" min="0"></label>
+              <button id="savePlayer" class="form-button">Save player</button>
+            </div>
+          </div>
+          <div class="admin-pane" id="adminReports">
+            <div id="pendingMentions" class="pending-list"></div>
+          </div>
+          <div class="admin-pane" id="adminSettings">
+            <p class="form-note">The six-digit admin code is configured as requested. This standalone version stores data locally and does not provide server-side authentication.</p>
+            <button id="clearLocalData" class="small-button">Reset local game data</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen">
+      <div class="game-topline">
+        <button class="back-button" data-back="menu">← Menu</button>
+        <div class="round-info"><span id="difficultyName">AI MODE</span><b id="roundNumber">ROUND 01</b></div>
+        <button class="icon-button" id="menuButton" aria-label="Open menu">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+
+      <div class="table">
+        <div class="score-zone dealer-zone">
+          <div class="zone-label"><span>Dealer</span><strong id="dealerStatus">Hidden</strong></div>
+          <div class="cards" id="dealerCards"></div>
+        </div>
+
+        <div class="table-center">
+          <span id="resultMessage">PLACE YOUR BET</span>
+          <div class="bet-control">
+            <button id="betDown">−</button>
+            <div><small>Bet</small><strong id="betAmount">$250</strong></div>
+            <button id="betUp">＋</button>
+          </div>
+        </div>
+
+        <div class="score-zone player-zone">
+          <div class="cards" id="playerCards"></div>
+          <div class="zone-label player-label"><span>Your hand</span><strong id="playerStatus">0</strong></div>
+        </div>
+      </div>
+
+      <div class="trump-row">
+        <span>TRUMP CARDS</span>
+        <button class="trump-card" data-trump="insurance"><b>♧</b><span>Insurance</span><small>Protect half your bet</small></button>
+        <button class="trump-card" data-trump="secondChance"><b>↺</b><span>Second chance</span><small>Undo one bust</small></button>
+        <button class="trump-card" data-trump="peek"><b>◉</b><span>Dealer's tell</span><small>Reveal the hidden card</small></button>
+        <button class="trump-card" data-trump="double"><b>×2</b><span>Double down</span><small>Double bet, draw once</small></button>
+        <button class="trump-card" data-trump="lucky"><b>✧</b><span>Lucky draw</span><small>Protect your next hit</small></button>
+        <span id="trumpCount">3 AVAILABLE</span>
+      </div>
+
+      <div class="actions" id="actions">
+        <button id="dealButton" class="action deal-action">Deal hand</button>
+        <div class="playing-actions">
+          <button id="hitButton" class="action">Hit</button>
+          <button id="standButton" class="action primary-action">Stand</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="drawer" id="drawer" aria-hidden="true">
+      <div class="drawer-backdrop" id="drawerBackdrop"></div>
+      <div class="drawer-panel">
+        <div class="drawer-heading"><h2>Table menu</h2><button id="closeDrawer">×</button></div>
+        <button id="drawerRules">How to play <span>↗</span></button>
+        <button id="drawerSound">Sound <span id="drawerSoundStatus">On</span></button>
+        <button id="drawerExit" class="danger">Exit table <span>→</span></button>
+      </div>
+    </aside>
+
+    <div class="modal" id="rulesModal" aria-hidden="true">
+      <div class="modal-card">
+        <button class="modal-close" id="closeRules">×</button>
+        <p class="eyebrow">THE RULES</p>
+        <h2>Twenty-one</h2>
+        <ol>
+          <li>Cards 2–10 count as their number. Face cards count as 10.</li>
+          <li>Aces count as 11, or 1 if that keeps you from busting.</li>
+          <li>Beat the dealer without going over 21.</li>
+          <li>A natural 21 on the opening hand pays 3 to 2.</li>
+        </ol>
+      </div>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
